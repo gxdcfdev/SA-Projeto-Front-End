@@ -7,5 +7,7 @@ SOBRE O USO DE INTELIGÊNCIA ARTIFICIAL NO PROJETO
 - Revisou o projeto para falar se estamos certos (estamos!)
 - Corrigir erros de grámatica nos projetos
 - Corrigir erro da url da imagem que o cupou o espaço de todo o arquivo
+- Aceleramos a criação do código
+- Aceleramos a reconstrução do wireframe pois o computador que tinha o wireframe salvo foi formatado
 
 Fim.
