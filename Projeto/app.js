@@ -86,9 +86,27 @@ const U = () => D.users.find((u) => u.id === D.sess),
   prod = (id) => D.prods.find((p) => p.id == id),
   pr = (p) => p.promo || p.price,
   av = (p) => !p.off && p.stock > 0
-const img = (p) =>
-  p.photo ||
-  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
+/* ===== Imagem automática do produto =====
+   Se o produto tiver foto enviada pelo painel admin (p.photo), ela é usada.
+   Caso contrário, gera uma ilustração SVG com a cor da categoria,
+   o emoji do produto, o nome e a marca. */
+const art = (p) => {
+  const c = CC[p.cat] || '#4c9a2a',
+    n = esc(p.name.length > 27 ? p.name.slice(0, 26) + '…' : p.name),
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity=".6"/></linearGradient></defs>
+<rect width="400" height="400" fill="#fbf8f1"/><rect width="400" height="400" fill="url(#g)"/>
+<circle cx="335" cy="65" r="110" fill="#fff" opacity=".25"/><circle cx="45" cy="350" r="90" fill="#fff" opacity=".2"/>
+<ellipse cx="200" cy="292" rx="105" ry="13" fill="#000" opacity=".13"/>
+<text x="200" y="260" font-size="180" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">${p.ic || '📦'}</text>
+<rect y="326" width="400" height="74" fill="${c}"/>
+<text x="200" y="360" font-size="23" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">${n}</text>
+<text x="200" y="384" font-size="16" text-anchor="middle" fill="#fff" opacity=".85" font-family="Inter,Arial,sans-serif">${esc(p.brand)}</text></svg>`
+  return 'data:image/svg+xml,' + encodeURIComponent(svg)
+}
+const img = (p) => p.photo || art(p)
+
 const shrink = (f) =>
   new Promise((ok) => {
     const r = new FileReader()
@@ -562,7 +580,7 @@ const V = {
     const p = prod(id)
     if (!p) return '<p>Produto não encontrado.</p>'
     const a = av(p)
-    return `<div class="two"><div style="overflow:hidden;border-radius:12px;cursor:zoom-in"><img class="zi" src="${img(p)}" style="width:100%;display:block;transition:transform .12s" alt="" onmousemove="const r=this.getBoundingClientRect();this.style.transformOrigin=((event.clientX-r.left)/r.width*100)+'% '+((event.clientY-r.top)/r.height*100)+'%';this.style.transform='scale(1.8)'" onmouseleave="this.style.transform=''"></div><div class="box"><span class="sm">${esc(p.brand)} · ${CT[p.cat]}</span><h2 style="margin:4px 0">${esc(p.name)}</h2><p>${esc(p.desc)}</p><div>${p.promo ? `<span class="old">${fmt(p.price)}</span> ` : ''}<span class="pr">${fmt(pr(p))}</span></div><p><span class="tag ${a ? '' : 'no'}">${a ? 'Disponível: ' + p.stock + ' un.' : 'Produto indisponível no momento'}</span></p><p class="sm"><b>Informações técnicas:</b><br>${esc(p.spec).replace(/ \| /g, '<br>')}</p>${a ? `<label>Quantidade</label><input id="qt" type="number" min="1" max="${p.stock}" value="1"><button style="width:100%" onclick="add(${p.id},Math.max(1,+gv('qt')))">Adicionar ao carrinho</button>` : '<p class="err">Este produto não pode ser comprado agora.</p>'}</div></div>`
+    return `<div class="two"><div style="overflow:hidden;border-radius:12px;cursor:zoom-in"><img class="zi" src="${img(p)}" style="width:100%;display:block;transition:transform .12s" alt="${esc(p.name)}" onmousemove="const r=this.getBoundingClientRect();this.style.transformOrigin=((event.clientX-r.left)/r.width*100)+'% '+((event.clientY-r.top)/r.height*100)+'%';this.style.transform='scale(1.8)'" onmouseleave="this.style.transform=''"></div><div class="box"><span class="sm">${esc(p.brand)} · ${CT[p.cat]}</span><h2 style="margin:4px 0">${esc(p.name)}</h2><p>${esc(p.desc)}</p><div>${p.promo ? `<span class="old">${fmt(p.price)}</span> ` : ''}<span class="pr">${fmt(pr(p))}</span></div><p><span class="tag ${a ? '' : 'no'}">${a ? 'Disponível: ' + p.stock + ' un.' : 'Produto indisponível no momento'}</span></p><p class="sm"><b>Informações técnicas:</b><br>${esc(p.spec).replace(/ \| /g, '<br>')}</p>${a ? `<label>Quantidade</label><input id="qt" type="number" min="1" max="${p.stock}" value="1"><button style="width:100%" onclick="add(${p.id},Math.max(1,+gv('qt')))">Adicionar ao carrinho</button>` : '<p class="err">Este produto não pode ser comprado agora.</p>'}</div></div>`
   },
   login: () =>
     `<div class="box" style="max-width:420px;margin:auto"><h2 style="margin-top:0">Entrar</h2><label>E-mail</label><input id="e" type="email"><label>Senha</label><input id="s" type="password"><p id="m" class="err"></p><button style="width:100%" onclick="login()">Entrar</button><p><a href="#recuperar">Esqueci a senha</a> · <a href="#cadastro">Criar conta</a></p><p class="sm">Demo: cliente@agro.com / Cliente@123 · admin@agro.com / Admin@123</p></div>`,
@@ -597,7 +615,7 @@ const V = {
     return `<h2 style="margin-top:0">Carrinho</h2>${D.cart
       .map((c) => {
         const p = prod(c.id)
-        return `<div class="box row" style="margin-bottom:8px"><img src="${img(p)}" style="max-width:80px;border-radius:8px"><div style="flex:3"><b>${esc(p.name)}</b><div class="sm">${fmt(pr(p))} cada</div></div><div><button onclick="cq(${p.id},-1)">−</button> <b>${c.q}</b> <button onclick="cq(${p.id},1)">+</button></div><b>${fmt(pr(p) * c.q)}</b><button class="r" onclick="rm(${p.id})">Remover</button></div>`
+        return `<div class="box row" style="margin-bottom:8px"><img src="${img(p)}" style="max-width:80px;border-radius:8px" alt="${esc(p.name)}"><div style="flex:3"><b>${esc(p.name)}</b><div class="sm">${fmt(pr(p))} cada</div></div><div><button onclick="cq(${p.id},-1)">−</button> <b>${c.q}</b> <button onclick="cq(${p.id},1)">+</button></div><b>${fmt(pr(p) * c.q)}</b><button class="r" onclick="rm(${p.id})">Remover</button></div>`
       })
       .join(
         '',
@@ -1048,7 +1066,7 @@ function qv(id) {
   const p = prod(id),
     a = av(p)
   $('#md').innerHTML =
-    `<div class="box"><img src="${img(p)}" style="width:100%;border-radius:8px" alt=""><h3>${esc(p.name)}</h3><div class="sm">${esc(p.brand)}</div><p>${esc(p.desc)}</p><span class="pr">${fmt(pr(p))}</span><div class="row" style="margin-top:10px"><button ${a ? '' : 'disabled'} onclick="add(${p.id});$('#md').style.display='none'">Adicionar ao carrinho</button><a class="btn o" href="#produto-${p.id}" onclick="$('#md').style.display='none'">Detalhes</a><button class="o" onclick="$('#md').style.display='none'">Fechar</button></div></div>`
+    `<div class="box"><img src="${img(p)}" style="width:100%;border-radius:8px" alt="${esc(p.name)}"><h3>${esc(p.name)}</h3><div class="sm">${esc(p.brand)}</div><p>${esc(p.desc)}</p><span class="pr">${fmt(pr(p))}</span><div class="row" style="margin-top:10px"><button ${a ? '' : 'disabled'} onclick="add(${p.id});$('#md').style.display='none'">Adicionar ao carrinho</button><a class="btn o" href="#produto-${p.id}" onclick="$('#md').style.display='none'">Detalhes</a><button class="o" onclick="$('#md').style.display='none'">Fechar</button></div></div>`
   $('#md').style.display = 'flex'
 }
 function sug(v) {
