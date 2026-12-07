@@ -9,5 +9,6 @@ SOBRE O USO DE INTELIGÊNCIA ARTIFICIAL NO PROJETO
 - Corrigir erro da url da imagem que o cupou o espaço de todo o arquivo
 - Aceleramos a criação do código
 - Aceleramos a reconstrução do wireframe pois o computador que tinha o wireframe salvo foi formatado
+- Geramos as imagens do catálogo
 
 Fim.
