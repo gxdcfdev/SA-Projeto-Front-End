@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tela 01 — Página Inicial (Mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.r{font-family:Inter,Arial,sans-serif;color:#1F2A24;background:#fff;width:390px;height:1960px;box-sizing:border-box;display:flex;flex-direction:column}
+.ph{background:#E4E9E3;border:1px dashed #9AA79E;color:#4A564E;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center}
+.sec{padding:20px 16px;display:flex;flex-direction:column;gap:12px}
+.h2{margin:0;font-size:18px;font-weight:700;color:#14532D}
+.row{display:flex;align-items:center;justify-content:space-between}
+.btn{min-height:44px;border:0;border-radius:8px;background:#14532D;color:#fff;font:600 14px Inter,Arial,sans-serif;padding:0 16px}
+.btn2{min-height:44px;border:2px solid #14532D;border-radius:8px;background:#fff;color:#14532D;font:600 14px Inter,Arial,sans-serif;padding:0 16px}
+.ico{width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
+.card{border:1px solid #D5DDD6;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.tag{background:#F2B705;color:#2B2100;font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;align-self:flex-start}
+.mut{font-size:12px;color:#4A564E}
+.price{font-size:16px;font-weight:700;color:#14532D}
+.chip{white-space:nowrap;border:1px solid #14532D;border-radius:20px;padding:0 14px;min-height:36px;display:flex;align-items:center;font-size:13px;font-weight:500;color:#14532D;background:#fff}
+a{color:#DCEFD9}
+</style>
+</helmet>
+<div class="r">
+<div style="background:#14532D;padding:8px 8px 12px;display:flex;flex-direction:column;gap:6px">
+<div class="row">
+<button class="ico" aria-label="Abrir menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div style="font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px">Agro<span style="color:#F2B705">Mais</span></div>
+<div style="display:flex">
+<button class="ico" aria-label="Minha conta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+<button class="ico" aria-label="Carrinho, 2 itens"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h3l2.5 11h10L21 7H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span style="position:absolute;top:4px;right:2px;background:#F2B705;color:#2B2100;font-size:11px;font-weight:700;border-radius:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center">2</span></button>
+</div>
+</div>
+<div style="padding:0 8px;position:relative">
+<label for="busca" style="position:absolute;left:-9999px">Buscar produtos</label>
+<input id="busca" placeholder="Buscar sementes, rações, ferramentas…" style="width:100%;box-sizing:border-box;height:44px;border:0;border-radius:8px;padding:0 14px;font:400 14px Inter,Arial,sans-serif">
+</div>
+</div>
+<div style="display:flex;gap:8px;padding:10px 16px;overflow:hidden;background:#F1F6EF;border-bottom:1px solid #D5DDD6">
+<div class="chip">Sementes</div><div class="chip">Ferramentas</div><div class="chip">Rações</div><div class="chip">Medicamentos</div><div class="chip">Equipamentos</div><div class="chip">Acessórios</div>
+</div>
+
+<div style="padding:16px">
+<div style="background:#DCEFD9;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:190px;position:relative">
+<span class="tag">FRETE GRÁTIS</span>
+<h1 style="margin:0;font-size:24px;line-height:1.2;color:#14532D">Tudo para a sua produção, no seu celular</h1>
+<p style="margin:0;font-size:14px;color:#2F3D34">Frete grátis em compras acima de R$ 300,00 nas regiões atendidas.</p>
+<button class="btn" style="align-self:flex-start">Ver ofertas</button>
+<div style="font-size:11px;color:#4A564E">[Banner promocional — foto de lavoura/produtos]</div>
+</div>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:10px"><span style="width:18px;height:6px;border-radius:3px;background:#14532D"></span><span style="width:6px;height:6px;border-radius:3px;background:#9AA79E"></span><span style="width:6px;height:6px;border-radius:3px;background:#9AA79E"></span></div>
+</div>
+
+<div class="sec" style="padding-top:8px">
+<div class="row"><h2 class="h2">Categorias em destaque</h2></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<div class="card" style="align-items:center"><div class="ph" style="width:48px;height:48px;border-radius:24px">ícone</div><span style="font-size:13px;font-weight:600">Sementes</span></div>
+<div class="card" style="align-items:center"><div class="ph" style="width:48px;height:48px;border-radius:24px">ícone</div><span style="font-size:13px;font-weight:600">Ferramentas</span></div>
+<div class="card" style="align-items:center"><div class="ph" style="width:48px;height:48px;border-radius:24px">ícone</div><span style="font-size:13px;font-weight:600">Rações</span></div>
+<div class="card" style="align-items:center"><div class="ph" style="width:48px;height:48px;border-radius:24px">ícone</div><span style="font-size:13px;font-weight:600;text-align:center">Medicamentos</span></div>
+<div class="card" style="align-items:center"><div class="ph" style="width:48px;height:48px;border-radius:24px">ícone</div><span style="font-size:13px;font-weight:600">Equipamentos</span></div>
+<div class="card" style="align-items:center"><div class="ph" style="width:48px;height:48px;border-radius:24px">ícone</div><span style="font-size:13px;font-weight:600">Acessórios</span></div>
+</div>
+</div>
+
+<div class="sec" style="background:#F6F8F5">
+<div class="row"><h2 class="h2">Mais vendidos</h2><a href="#" style="color:#14532D;font-size:13px;font-weight:600;min-height:44px;display:flex;align-items:center">Ver todos</a></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="card"><div class="ph" style="height:100px">Foto do produto</div><span style="font-size:13px;font-weight:600">Semente de milho híbrido 20 kg</span><span class="mut">Marca exemplo</span><span class="mut" style="color:#14532D;font-weight:600">Em estoque</span><span class="price">R$ 289,90</span><button class="btn" style="padding:0 8px">Adicionar</button></div>
+<div class="card"><div class="ph" style="height:100px">Foto do produto</div><span style="font-size:13px;font-weight:600">Ração para bovinos 25 kg</span><span class="mut">Marca exemplo</span><span class="mut" style="color:#9B1C1C;font-weight:600">Sem estoque</span><span class="price">R$ 119,90</span><button class="btn" disabled style="padding:0 8px;background:#C9D1CB;color:#3A453E">Indisponível</button></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="row"><h2 class="h2">Ofertas</h2><a href="#" style="color:#14532D;font-size:13px;font-weight:600;min-height:44px;display:flex;align-items:center">Ver todas</a></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="card"><span class="tag">OFERTA</span><div class="ph" style="height:90px">Foto do produto</div><span style="font-size:13px;font-weight:600">Enxada reforçada</span><span class="mut" style="color:#14532D;font-weight:600">Em estoque</span><span class="price">R$ 59,40</span></div>
+<div class="card"><span class="tag">OFERTA</span><div class="ph" style="height:90px">Foto do produto</div><span style="font-size:13px;font-weight:600">Vermífugo bovino 500 ml</span><span class="mut" style="color:#14532D;font-weight:600">Em estoque</span><span class="price">R$ 75,20</span></div>
+</div>
+</div>
+
+<div class="sec" style="background:#F1F6EF">
+<h2 class="h2">Por que comprar no AgroMais</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="card"><b style="font-size:13px">Frete grátis</b><span class="mut">Acima de R$ 300,00</span></div>
+<div class="card"><b style="font-size:13px">Pagamento seguro</b><span class="mut">Pedido confirmado após aprovação</span></div>
+<div class="card"><b style="font-size:13px">Acompanhe a entrega</b><span class="mut">Rastreamento do pedido</span></div>
+<div class="card"><b style="font-size:13px">Troca e devolução</b><span class="mut">Conforme política da loja</span></div>
+</div>
+</div>
+
+<div style="background:#14532D;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:14px;flex:1">
+<div style="font-size:20px;font-weight:700">Agro<span style="color:#F2B705">Mais</span></div>
+<div style="font-size:13px;line-height:1.7;color:#DCEFD9">Sobre nós · Política de trocas e devoluções · Política de privacidade · Termos de uso · Perguntas frequentes</div>
+<div style="font-size:13px;line-height:1.7;color:#DCEFD9">Contato: [TELEFONE] · [E-MAIL] · [ENDEREÇO]<br>CNPJ: [00.000.000/0000-00]</div>
+<div style="font-size:13px;color:#DCEFD9">Formas de pagamento: PIX · Cartão de crédito · Boleto bancário</div>
+<div style="font-size:12px;color:#BFD9C2">© AgroMais — Projeto acadêmico de Front-End</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

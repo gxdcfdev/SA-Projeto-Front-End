@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>AgroMais</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="top">
+        <button
+          id="mb"
+          type="button"
+          onclick="document.querySelector('nav').classList.toggle('open')"
+          aria-label="Abrir menu"
+        >
+          ☰
+        </button>
+
+        <a class="logo" href="#inicio">🌾 Agro Campo Forte</a>
+
+        <form
+          onsubmit="F.q=this.q.value;F.pg=1;location.hash='produtos';R();return false"
+        >
+          <input
+            name="q"
+            placeholder="Buscar produtos…"
+            aria-label="Buscar"
+            autocomplete="off"
+            oninput="sug(this.value)"
+          />
+          <button type="submit" aria-label="Pesquisar">🔍</button>
+          <div id="sg"></div>
+        </form>
+
+        <a id="ua" href="#login"></a>
+        <a href="#carrinho" class="btn y" id="ca"></a>
+      </div>
+
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#produtos" onclick="F.cat=''">Produtos</a>
+        <a href="#produtos" onclick="F.cat=''">Categorias</a>
+        <a href="#produtos" onclick="F.off=1">Ofertas</a>
+        <a href="#pedidos">Meus pedidos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main id="app"></main>
+
+    <footer>
+      <b>Agro Campo Forte Ltda.</b>
+      – projeto acadêmico SENAI (dados fictícios). Entrega para SP, PR, SC e RS.
+      <br />
+      <a href="#contato">Contato</a>
+      · <a href="#contato">Política de privacidade</a>
+      ·
+      <a href="#contato"> Troca e devolução (7 dias após a entrega) </a>
+      · Pagamento: PIX, cartão e boleto (simulados) · Frete grátis acima de R$
+      300,00
+    </footer>
+
+    <div id="toast"></div>
+    <div id="md"></div>
+
+    <button
+      id="up"
+      type="button"
+      onclick="scrollTo({ top: 0, behavior: 'smooth' })"
+      aria-label="Voltar ao topo"
+    >
+      ↑
+    </button>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+Fizemos as telas pelo Balsiq, porém por conta do prazo e pela formatação dos computadores, perdemos todos os wireframes que tinhamos, refizemos hoje com o Figma, até o momento está totalmente finalizado - 30/11
